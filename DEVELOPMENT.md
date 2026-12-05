@@ -17,7 +17,7 @@
 - `task uninstall` - Remove from `$GOPATH/bin/` and fish completion
 - `task artifacts` - Build release artifacts to `.release/`
 - `task sha` - Generate SHA256 checksums
-- `task release -- v0.2.0` - Lint, dirty check, tag, build, and create GitHub release
+- `task release` - Lint, dirty check, tag, build, and print the `gh release create` command
 - `task updates` - Check for dependency updates
 
 ## Version Management
@@ -33,8 +33,9 @@ Version is derived from git tags via `git describe --tags`. The version is embed
 
 1. Bump the [`VERSION`](VERSION) file (single source of truth: `flake.nix` and the
    release both read it); commit and push.
-2. `task release` - lint, dirty check, tag `v<VERSION>`, build artifacts, create GitHub
-   release. Pushing the `v*` tag also triggers `.github/workflows/build.yml`, which builds
+2. `task release` - lint, dirty check, tag `v<VERSION>`, build artifacts, and print the
+   `gh release create` command. Run that command in your own shell, since `gh`
+   authenticates through 1Password. Pushing the `v*` tag also triggers `.github/workflows/build.yml`, which builds
    every system and pushes the binaries to the Cachix cache.
 3. Update [homebrew-made](https://github.com/oschrenk/homebrew-made) formula
 

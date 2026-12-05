@@ -83,7 +83,7 @@ tasks:
           sha256sum "$f" | tee "$f.sha256"
         done
   release:
-    desc: Create GitHub release (version comes from the VERSION file)
+    desc: Tag and build a release (version comes from the VERSION file)
     vars:
       RELEASE_VERSION:
         sh: echo "v$(cat VERSION)"
@@ -95,7 +95,8 @@ tasks:
         vars: {CLI_ARGS: "{{.RELEASE_VERSION}}"}
       - task: sha
         vars: {VERSION: "{{.RELEASE_VERSION}}"}
-      - gh release create --generate-notes "{{.RELEASE_VERSION}}" {{.RELEASE_DIR}}/*
+      - echo "Now run in your shell:"
+      - echo 'gh release create --generate-notes "{{.RELEASE_VERSION}}" {{.RELEASE_DIR}}/*'
   updates:
     desc: Check for dependency updates
     cmds:
