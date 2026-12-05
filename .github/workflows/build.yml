@@ -25,7 +25,7 @@ jobs:
           extra_nix_config: |
             experimental-features = nix-command flakes
 
-      - uses: cachix/cachix-action@5f2d7c5294214f71b873db4b969586b980625e71 # v17
+      - uses: cachix/cachix-action@446f22cb95955bd5e778f94a14ce41bfaaec841c # v17
         with:
           name: oschrenk
           # Create at https://app.cachix.org/personal-auth-tokens,
