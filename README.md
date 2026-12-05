@@ -207,6 +207,25 @@ Each entry in the output array has the following structure. The `branch`, `chang
 - `--path-width N` - Width of PATH column, default: 30 (only with `--plain`)
 - `--branch-width N` - Width of BRANCH column, default: 15 (only with `--plain`)
 
+### `arbol list [path]`
+
+List configured repositories with their remote URL as JSON. It reads the config only and runs no git command, so it is fast and includes repos that are not cloned yet.
+
+```bash
+arbol list                    # All repos in the account
+arbol list personal           # Filter repos under personal
+```
+
+Each entry in the output array has this structure:
+
+```json
+{
+  "id": "work.backend.api",
+  "path": "/home/user/Projects/work/backend/api",
+  "url": "git@github.com:org/api.git"
+}
+```
+
 ### `arbol init`
 
 Create a starter configuration file at `~/.config/arbol/config.toml`.

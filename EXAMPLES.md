@@ -26,6 +26,14 @@ arbol status | jq '[.[].changes.files // 0] | add'
 arbol status | jq 'sort_by(.changes.last_commit // "") | reverse'
 ```
 
+## Find the local path of a remote URL
+
+`arbol list` reads the config only, so it is fast and runs no git command.
+
+```bash
+arbol list | jq -r '.[] | select(.url == "git@github.com:org/api.git") | .path'
+```
+
 ## Table output with `--plain`
 
 ```
