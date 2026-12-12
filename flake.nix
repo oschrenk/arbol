@@ -84,11 +84,16 @@
 
       devShells = forAllSystems (pkgs: {
         default = pkgs.mkShell {
-          packages = with pkgs; [
-            go # go, language
-            golangci-lint # go, linter runner
-            gopls # go, lsp
-          ];
+          packages =
+            with pkgs;
+            [
+              go # go, language
+              golangci-lint # go, linter runner
+              gopls # go, lsp
+            ]
+            ++ lib.optional stdenv.hostPlatform.isDarwin (
+              runCommand "bsd-sed" { } "mkdir -p $out/bin; ln -s /usr/bin/sed $out/bin/sed"
+            );
         };
       });
     };
